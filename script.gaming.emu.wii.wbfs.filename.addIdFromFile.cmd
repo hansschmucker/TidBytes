@@ -16,10 +16,10 @@ using System.Text.RegularExpressions;
 internal class Program {
     static void Main(string[] args) {
         Console.WriteLine("Renames wbfs files to include the game id in square brackets. Strips normal brackets.");
-        var files = Directory.GetFiles(args.Length > 0 ? args[0] : ".", "*.wbfs").Where(a => a.Contains("(") && !a.Contains("[")).ToList();
+        var files = Directory.GetFiles(args.Length > 0 ? args[0] : ".", "*.wbfs").Where(a => !a.Contains("[")).ToList();
         if (files.Count < 1) {
             Console.WriteLine(@"
-renameWbfs [directoryPath]
+script.gaming.emu.wii.wbfs.filename.addIdFromFile [directoryPath]
 directoryPath defaults to current directory
 ");
         }
